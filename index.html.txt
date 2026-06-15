@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Algoritmo Monte Carlo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7); /* Slate 800 with opacity */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #38bdf8, #818cf8, #34d399);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex justify-center">
+
+    <div class="max-w-5xl w-full">
+        
+        <!-- Header -->
+        <header class="text-center mb-12 relative">
+            <div class="inline-block p-4 rounded-full bg-slate-800 border border-slate-700 mb-4 shadow-[0_0_30px_rgba(56,189,248,0.2)]">
+                <i class="fas fa-microchip text-4xl text-sky-400"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-indigo-400">
+                Disección del Algoritmo
+            </h1>
+            <h2 class="text-xl md:text-2xl font-light text-slate-400">Control Monte Carlo: First-Visit & GPI</h2>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Columna Izquierda: GPI y Conceptos Clave (Ocupa 5 columnas) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- GPI Card -->
+                <div class="glass-card rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i class="fas fa-sync-alt text-8xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                        <i class="fas fa-recycle text-indigo-400"></i> El Motor: Ciclo GPI
+                    </h3>
+                    <p class="text-sm text-slate-300 mb-6">
+                        La Iteración de Política Generalizada (GPI) es el corazón de Monte Carlo. Las políticas y los valores interactúan constantemente hasta converger a la solución óptima.
+                    </p>
+                    
+                    <div class="flex flex-col items-center relative">
+                        <!-- Flecha curva simulada con bordes -->
+                        <div class="w-full h-32 border-4 border-dashed border-slate-600 rounded-full flex items-center justify-between px-2 relative animate-pulse">
+                            
+                            <!-- Nodo Evaluación -->
+                            <div class="bg-indigo-900 border-2 border-indigo-400 rounded-xl p-3 z-10 text-center w-32 shadow-[0_0_15px_rgba(129,140,248,0.4)]">
+                                <i class="fas fa-search text-indigo-300 mb-1"></i>
+                                <div class="text-xs font-bold">Evaluación</div>
+                                <div class="text-[10px] text-indigo-200">Estimar Q(s,a)</div>
+                            </div>
+
+                            <!-- Nodo Mejora -->
+                            <div class="bg-emerald-900 border-2 border-emerald-400 rounded-xl p-3 z-10 text-center w-32 shadow-[0_0_15px_rgba(52,211,153,0.4)]">
+                                <i class="fas fa-arrow-trend-up text-emerald-300 mb-1"></i>
+                                <div class="text-xs font-bold">Mejora</div>
+                                <div class="text-[10px] text-emerald-200">Actualizar π(s)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exploración Card -->
+                <div class="glass-card rounded-2xl p-6 shadow-xl">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-3">
+                        <i class="fas fa-random text-fuchsia-400"></i> Política ε-greedy
+                    </h3>
+                    <p class="text-sm text-slate-300 mb-4">
+                        Para evitar quedar atrapado en subóptimos, el agente debe explorar. No siempre elige la mejor acción conocida.
+                    </p>
+                    
+                    <div class="bg-slate-900 rounded-lg p-4 border border-slate-700">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-fuchsia-400">Exploración (ε)</span>
+                            <span class="text-xs font-bold text-sky-400">Explotación (1 - ε)</span>
+                        </div>
+                        <div class="w-full h-6 flex rounded-full overflow-hidden">
+                            <div class="bg-fuchsia-500 w-1/5 flex items-center justify-center text-[10px] font-bold">10%</div>
+                            <div class="bg-sky-500 w-4/5 flex items-center justify-center text-xs font-bold">90%</div>
+                        </div>
+                        <div class="mt-3 text-xs text-slate-400 text-center code-font">
+                            if (random() < ε) { action = random_choice(); }<br>
+                            else { action = argmax(Q[s]); }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retorno Card -->
+                <div class="glass-card rounded-2xl p-6 shadow-xl">
+                    <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-3">
+                        <i class="fas fa-calculator text-amber-400"></i> El Retorno (G)
+                    </h3>
+                    <p class="text-sm text-slate-300 mb-3">La suma descontada de las recompensas futuras.</p>
+                    <div class="bg-slate-900 rounded-lg p-3 border border-slate-700 text-center code-font text-amber-300">
+                        G<sub>t</sub> = R<sub>t+1</sub> + γR<sub>t+2</sub> + γ<sup>2</sup>R<sub>t+3</sub> + ...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: El Algoritmo Paso a Paso (Ocupa 7 columnas) -->
+            <div class="lg:col-span-7">
+                <div class="glass-card rounded-2xl p-6 shadow-xl h-full relative">
+                    <h3 class="text-2xl font-bold text-white mb-8 flex items-center gap-3 border-b border-slate-700 pb-4">
+                        <i class="fas fa-list-ol text-sky-400"></i> Ejecución First-Visit MC
+                    </h3>
+
+                    <div class="relative pl-10 pr-2 pb-4 space-y-8">
+                        <!-- Línea de tiempo vertical -->
+                        <div class="timeline-line"></div>
+
+                        <!-- Paso 1 -->
+                        <div class="relative z-10">
+                            <div class="absolute -left-10 w-8 h-8 rounded-full bg-slate-800 border-2 border-sky-400 flex items-center justify-center text-sky-400 font-bold text-sm shadow-[0_0_10px_rgba(56,189,248,0.5)]">1</div>
+                            <h4 class="text-lg font-bold text-sky-300 mb-1">Inicialización</h4>
+                            <p class="text-sm text-slate-400 mb-2">Se preparan las tablas de memoria del agente.</p>
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-700 text-xs code-font text-slate-300">
+                                <span class="text-sky-400">Para</span> cada estado <em>s</em> y acción <em>a</em>:<br>
+                                &nbsp;&nbsp;Q(s, a) ← valores arbitrarios<br>
+                                &nbsp;&nbsp;Retornos(s, a) ← lista vacía<br>
+                                &nbsp;&nbsp;π(s) ← política arbitraria (ε-greedy)
+                            </div>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="relative z-10">
+                            <div class="absolute -left-10 w-8 h-8 rounded-full bg-slate-800 border-2 border-indigo-400 flex items-center justify-center text-indigo-400 font-bold text-sm shadow-[0_0_10px_rgba(129,140,248,0.5)]">2</div>
+                            <h4 class="text-lg font-bold text-indigo-300 mb-1">Generar Episodio</h4>
+                            <p class="text-sm text-slate-400 mb-2">El agente interactúa con el entorno hasta llegar al final.</p>
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-700 text-xs code-font text-slate-300">
+                                Generar secuencia usando política π:<br>
+                                <span class="text-emerald-400">S<sub>0</sub>, A<sub>0</sub>, R<sub>1</sub>, S<sub>1</sub>, A<sub>1</sub>, R<sub>2</sub>, ..., S<sub>T</sub></span>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="relative z-10">
+                            <div class="absolute -left-10 w-8 h-8 rounded-full bg-slate-800 border-2 border-fuchsia-400 flex items-center justify-center text-fuchsia-400 font-bold text-sm shadow-[0_0_10px_rgba(232,121,249,0.5)]">3</div>
+                            <h4 class="text-lg font-bold text-fuchsia-300 mb-1">Cálculo en Retrospectiva</h4>
+                            <p class="text-sm text-slate-400 mb-2">Se recorre el episodio de fin a inicio para acumular las recompensas.</p>
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-700 text-xs code-font text-slate-300">
+                                G ← 0<br>
+                                <span class="text-fuchsia-400">Para</span> t = T-1 <span class="text-fuchsia-400">hasta</span> 0:<br>
+                                &nbsp;&nbsp;G ← γ * G + R<sub>t+1</sub>
+                            </div>
+                        </div>
+
+                        <!-- Paso 4 -->
+                        <div class="relative z-10">
+                            <div class="absolute -left-10 w-8 h-8 rounded-full bg-slate-800 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 font-bold text-sm shadow-[0_0_10px_rgba(52,211,153,0.5)]">4</div>
+                            <h4 class="text-lg font-bold text-emerald-300 mb-1">Actualización de Valor (Q)</h4>
+                            <p class="text-sm text-slate-400 mb-2">Evaluación: Si es la primera vez que se visita el par (s,a), se actualiza su valor.</p>
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-700 text-xs code-font text-slate-300">
+                                <span class="text-slate-500">/* Variante First-Visit */</span><br>
+                                <span class="text-emerald-400">Si</span> (S<sub>t</sub>, A<sub>t</sub>) no aparece antes en el episodio:<br>
+                                &nbsp;&nbsp;Agregar G a Retornos(S<sub>t</sub>, A<sub>t</sub>)<br>
+                                &nbsp;&nbsp;Q(S<sub>t</sub>, A<sub>t</sub>) ← Promedio(Retornos(S<sub>t</sub>, A<sub>t</sub>))
+                            </div>
+                        </div>
+
+                        <!-- Paso 5 -->
+                        <div class="relative z-10">
+                            <div class="absolute -left-10 w-8 h-8 rounded-full bg-slate-800 border-2 border-amber-400 flex items-center justify-center text-amber-400 font-bold text-sm shadow-[0_0_10px_rgba(251,191,36,0.5)]">5</div>
+                            <h4 class="text-lg font-bold text-amber-300 mb-1">Mejora de la Política</h4>
+                            <p class="text-sm text-slate-400 mb-2">Se ajusta el comportamiento para favorecer las acciones con mayor valor Q.</p>
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-700 text-xs code-font text-slate-300">
+                                A* ← argmax<sub>a</sub> Q(S<sub>t</sub>, a)<br>
+                                <span class="text-slate-500">/* Actualizar para que π sea ε-greedy respecto a Q */</span>
+                            </div>
+                        </div>
+
+                        <!-- Paso 6 -->
+                        <div class="relative z-10">
+                            <div class="absolute -left-10 w-8 h-8 rounded-full bg-slate-800 border-2 border-red-400 flex items-center justify-center text-red-400 font-bold text-sm shadow-[0_0_10px_rgba(248,113,113,0.5)]">6</div>
+                            <h4 class="text-lg font-bold text-red-300 mb-1">Repetición</h4>
+                            <p class="text-sm text-slate-400">Se vuelve al <strong>Paso 2</strong> para generar un nuevo episodio con la política mejorada, iterando hasta converger.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center text-slate-500 text-xs">
+            <p>Representación algorítmica del Control Monte Carlo (Model-Free RL)</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
